@@ -48,7 +48,7 @@ $ helm upgrade --install dynu-webhook ./deploy/dynu-webhook \
 
 ```bash
 $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhook \
-  --version 0.0.1 \
+  --version 0.0.2 \
   --namespace cert-manager \
   --set groupName=acme.example.com \
   --set certManager.namespace=cert-manager \
@@ -63,7 +63,7 @@ If you want to scope secret access, set `secretsNames`:
 
 ```bash
 $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhook \
-  --version 0.0.1 \
+  --version 0.0.2 \
   --namespace cert-manager \
   --set groupName=acme.example.com \
   --set certManager.namespace=cert-manager \
