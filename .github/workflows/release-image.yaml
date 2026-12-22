@@ -59,16 +59,21 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - id: rev
+        run: |
+          { echo "sha=$(git rev-parse HEAD)"; echo "short=$(git rev-parse --short=7 HEAD)"; } >> "$GITHUB_OUTPUT"
+
       - name: Extract Docker metadata
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
+          labels: org.opencontainers.image.revision=${{ steps.rev.outputs.sha }}
           images: ghcr.io/${{ env.OWNER_LC }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=${{ inputs.tag }}
             type=semver,pattern={{version}},value=${{ inputs.tag }}
             type=semver,pattern={{major}}.{{minor}},value=${{ inputs.tag }}
-            type=sha,prefix=sha-
+            type=raw,value=sha-${{ steps.rev.outputs.short }}
             type=raw,value=latest,enable=${{ !contains(inputs.tag, '-') }}
 
       - name: Build and push multi-arch image

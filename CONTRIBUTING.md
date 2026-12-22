@@ -25,3 +25,5 @@ release-please keeps a release PR (close and reopen it to start CI). Merging it 
 - Helm chart to `oci://ghcr.io/blackdark/charts/dynu-webhook` with chart version `X.Y.Z`
 
 To publish an existing tag again, run either workflow from the Actions tab with that `tag`.
+
+If publishing fails, use **Re-run failed jobs**, or run the failed workflow from `main` with the tag. **Re-run all jobs** publishes nothing, because the release already exists.
