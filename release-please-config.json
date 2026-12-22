@@ -3,7 +3,6 @@
   "include-component-in-tag": false,
   "release-type": "go",
   "bump-minor-pre-major": true,
-  "bootstrap-sha": "68123e935bfb8f8adbd897e2b1b9854a0f54acfd",
   "changelog-sections": [
     {
       "type": "feat",
