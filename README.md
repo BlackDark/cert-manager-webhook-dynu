@@ -34,7 +34,7 @@ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhook 
 > [!IMPORTANT]
 > Set `secretsNames`. Left empty, the webhook may read every Secret in the cert-manager namespace.
 
-Then add your API key and an issuer: [docs/install.md](docs/install.md#deploy-an-api-key-secret).
+Then add your API key and an issuer, using the example files from a clone of this repository. The issuer's `groupName` must match the installed one: [docs/install.md](docs/install.md).
 
 ## More
 

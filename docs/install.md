@@ -79,6 +79,8 @@ Put the result into `examples/dynu-api-key.yaml`, then apply it in the namespace
 $ kubectl apply -n cert-manager -f examples/dynu-api-key.yaml
 ```
 
+The webhook can read Secrets only in `certManager.namespace`. If cert-manager uses another cluster resource namespace, or you use a namespaced `Issuer` elsewhere, create the Secret there and add a `Role` and `RoleBinding` that let the webhook's ServiceAccount `get` it.
+
 ## Deploy an Issuer
 
 An example `ClusterIssuer` is provided in the `examples/letsencrypt-staging-issuer.yaml` file. It uses the Let's Encrypt staging server, but it can be adapted for the Let's Encrypt production server or other ACME servers. `Issuer` can be used instead of `ClusterIssuer` if you only want to issue certificates in a single namespace.
