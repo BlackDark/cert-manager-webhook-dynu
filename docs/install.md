@@ -44,6 +44,8 @@ $ helm upgrade --install dynu-webhook ./deploy/dynu-webhook \
 
 ## Using Helm (OCI chart from GHCR)
 
+<!-- x-release-please-start-version -->
+
 ```bash
 $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhook \
   --version 0.0.1 \
@@ -53,7 +55,11 @@ $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhoo
   --set certManager.serviceAccountName=cert-manager
 ```
 
+<!-- x-release-please-end -->
+
 If you want to scope secret access, set `secretsNames`:
+
+<!-- x-release-please-start-version -->
 
 ```bash
 $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhook \
@@ -64,6 +70,8 @@ $ helm upgrade --install dynu-webhook oci://ghcr.io/blackdark/charts/dynu-webhoo
   --set certManager.serviceAccountName=cert-manager \
   --set-json 'secretsNames=["dynu-api-key"]'
 ```
+
+<!-- x-release-please-end -->
 
 ## Deploy an API Key Secret
 
