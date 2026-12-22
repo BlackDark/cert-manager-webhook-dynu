@@ -4,6 +4,13 @@
 
 A Kubernetes cluster with cert-manager deployed. If you haven't already installed cert-manager, follow the guide [here](https://cert-manager.io/docs/installation/kubernetes/).
 
+The manifests under `examples/` used below come from this repository, so clone it first:
+
+```bash
+$ git clone https://github.com/BlackDark/cert-manager-webhook-dynu.git
+$ cd cert-manager-webhook-dynu
+```
+
 ## Using regular manifests
 
 An example webhook deployment, with its associated roles, role bindings, service and required TLS certificates, is provided in the file `examples/deploy/dynu-webhook.yaml`. The example manifest deploys to the `cert-manager` namespace:
