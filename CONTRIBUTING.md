@@ -19,11 +19,9 @@ The repository includes:
 - `.github/workflows/release-image.yaml` for the container image
 - `.github/workflows/release-helm-chart.yaml` for the Helm chart (OCI in GHCR)
 
-Push a tag like `v1.2.3` to publish:
+release-please keeps a release PR (close and reopen it to start CI). Merging it tags `vX.Y.Z` and publishes:
 
 - Multi-arch image (`linux/amd64`, `linux/arm64`) to `ghcr.io/blackdark/cert-manager-webhook-dynu`
-- Helm chart to `oci://ghcr.io/blackdark/charts/dynu-webhook` with chart version `1.2.3`
+- Helm chart to `oci://ghcr.io/blackdark/charts/dynu-webhook` with chart version `X.Y.Z`
 
-You can also run workflows manually from the Actions tab (`workflow_dispatch`).
-
-For manual chart releases, pass `chart_version` (for example `1.2.3`) when starting the `release-helm-chart` workflow.
+To publish an existing tag again, run either workflow from the Actions tab with that `tag`.

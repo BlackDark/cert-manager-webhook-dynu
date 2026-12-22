@@ -10,7 +10,7 @@ Integration tests use the `integration` build tag and real DNS credentials; do n
 
 ## Stack
 
-Follows https://github.com/BlackDark/agent-presets/blob/main/stack/core.md. Existing image and chart release workflows remain unchanged.
+Follows https://github.com/BlackDark/agent-presets/blob/main/stack/core.md. `release-please.yml` calls the separate image and chart release workflows.
 
 ## Map
 
@@ -24,6 +24,8 @@ Follows https://github.com/BlackDark/agent-presets/blob/main/stack/core.md. Exis
 - Conventional Commits, one topic per PR.
 - Squash unless commits need separate review.
 - Force-push only with `--force-with-lease` on own branches.
+- Releases come from release-please: merging its release PR tags and publishes. Close and reopen that PR to start CI.
+- Users get the image and the Helm chart, which share one version. `refactor`, `docs`, `ci`, `test` and `chore` do not release.
 
 ## Boundaries
 

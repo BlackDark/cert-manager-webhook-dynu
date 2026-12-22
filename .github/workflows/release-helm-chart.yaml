@@ -1,14 +1,15 @@
 name: release-helm-chart
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
-      chart_version:
-        description: "Chart version (required when running manually)"
-        required: false
+      tag:
+        required: true
         type: string
 
 permissions:
@@ -25,6 +26,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - name: Set up Helm
@@ -37,20 +39,8 @@ jobs:
         id: version
         shell: bash
         env:
-          CHART_VERSION_INPUT: ${{ github.event.inputs.chart_version }}
-        run: |
-          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            VERSION="${GITHUB_REF_NAME#v}"
-          else
-            VERSION="$CHART_VERSION_INPUT"
-          fi
-
-          if [[ -z "$VERSION" ]]; then
-            echo "::error::Unable to resolve chart version. Provide workflow_dispatch input 'chart_version'."
-            exit 1
-          fi
-
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
 
       - name: Lint chart
         run: helm lint "$CHART_DIR"
