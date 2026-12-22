@@ -38,7 +38,6 @@ type domainsResponse struct {
 	Domains []domain `json:"domains"`
 }
 
-// DNSRecord represents a Dynu DNS record.
 type DNSRecord struct {
 	ID         int    `json:"id"`
 	DomainID   int    `json:"domainId"`
