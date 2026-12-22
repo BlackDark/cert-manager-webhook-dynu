@@ -5,7 +5,7 @@
 **A cert-manager webhook that solves ACME DNS01 challenges with the Dynu DNS API.**<br>
 Get Let's Encrypt and other ACME certificates, wildcards included, for domains on Dynu.
 
-[![CI](https://github.com/BlackDark/cert-manager-webhook-dynu/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackDark/cert-manager-webhook-dynu/actions/workflows/ci.yml)
+[![CI](https://github.com/BlackDark/cert-manager-webhook-dynu/actions/workflows/ci.yaml/badge.svg)](https://github.com/BlackDark/cert-manager-webhook-dynu/actions/workflows/ci.yaml)
 [![License](https://img.shields.io/github/license/BlackDark/cert-manager-webhook-dynu)](LICENSE)
 
 [Install](docs/install.md) · [Contributing](CONTRIBUTING.md)
