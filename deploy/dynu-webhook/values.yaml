@@ -23,7 +23,7 @@ secretsNames: []
 
 image:
   repository: ghcr.io/blackdark/cert-manager-webhook-dynu
-  tag: v0.0.1@sha256:ab050b7dbad2a347502e8653af8b007d93db98522a0750d1a1d205078100bd12
+  tag: v0.0.2@sha256:d6c059c70028ef7f7db5a1931f96719cf2f2c76f3be20c65440ea17abeaeb8dc
   pullPolicy: IfNotPresent
 
 nameOverride: ""
